@@ -1,7 +1,7 @@
 // ==UserScript==
 //
 // @name         IMDb Scout Mod
-// @version      2.03
+// @version      2.04
 // @namespace    https://github.com/Purfview/IMDb-Scout-Mod
 // @description  Auto search for movie/series on torrent, usenet, ddl, subtitles, streaming, predb and other sites. Adds links to IMDb pages from hundreds various sites. Adds movies/series to Radarr/Sonarr. Adds external ratings from Metacritic, Rotten Tomatoes, Letterboxd, Douban, Allocine, MyAnimeList, AniList. Media Server indicators for Plex, Jellyfin, Emby. Dark theme/style for Reference View. Adds/Removes to/from Trakt's watchlist. Removes ads.
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD/AAAcAAA1AABEAABVAAC3AADnAAD2AACFAAClAABlAAB3AADHAACVAADYAABCnXhrAAAD10lEQVRIx73TV4xMURgH8H/OnRmZWe3T7h2sOWaNXu7oJRg9UccuHgTRBatMtAgSg+gJu9q+kFmihcQoD8qLTkK0CIkoy0YJITsRD0rCKTHFrnkSv5e5c88/53znO+fiPwvsvrN038cPNqrG9pJmHkRVnPcpaTlHJY60cfPSpsrzl1LKihrmLvxhCM2i3OHvDx0d+H7e3F6JBv5iZMiJfhFTfPYDMHrMImpwimWWUdSgDQkbno7fFpUPVgh+pHFbZR4SovSctDCM9Hac9IKd9rO8EevtBCkXgY5IMmgquwypP7qqfcp/Tp4KLONDVsWh3RSBB2rnZfit69ocUdqLn2prrRZYM0Jg4JibamKsqe7gfEh5GOAfeYJjVHIPZvil97rcXkMog30byWRwXYRWoxHbzNFHJJpAarO8NdEBBsdCaP3WMJltTmQd4zlnekTq9Z5dgACwAlrpK4BxdV5mvLuspRgMSHbCIFF0iS8MZ5S8oYBYKY7rByC4dDM9uSIUmPOIwxgQBoYeF93auP4qFyPbIVXziWeGTH1EFM57kJo2hqQju6BwIyRf6RmCjdT4JOdiwNgiH/PPD3qoqlsNaXRd+fKtFfECxlZVNVF9SOsgTZEr2TUjJJbyeNX1IZrKIbyGlBABfpQPv2UDrly13LkJXDVhpQ5MhtGwcyF4HKjlU4E8xwB0AvDjd6AGmevZ87EcQRHgcO52e9uNsYELOrAa/Yh81YlmYLQJ5HWyq0+kzQ/DQKEusg6CRI27ryy8nReRS0wsoetkmRwogHSprliCckfEjXG9yAQc74J0WB99vu6DF3i3pMucsXM6tpBbxd2mVJAwXwGogNRBvGRA4jtHKTXkAIwLGCR/mT4Lh75oneQXXP9sAYfGRDCsnw7pX/jRZkU3M44kjw2l5zRIzb4CbZ8dULdL6wbNPZOpK0B6gN1UR1mdoxAaL/GrWiLPL3SEwW9YMTU/d64BtLahAVyucWhj9Mm8ign9IfQaBtd2/GbvCAEBpG5eMcrj2I0ktpKLeaqXQ3Pst42KGIshpdTmQLAeTgFGJ2wvh+tayMOR0n1RZ8B9z13vnOPBnsBq4E1ffgZpPFZHWVpO2cvhjYpOcbBd5TlhpDu5zq9mHGZcVi0y+VFkcFkDdyKJfTt99wEyHSEzDM90KH0nexpwZHJHKYYhjzlwGe0pP/IKfxociaEb7YDbi6KGJY1R2cR76E6NAtXqY4pPH3plLcl8LD7V+cOLUbUWRFZRPTAbVZO3mxK18Xc1ZaAiS8ARJXpZliXAomR94siiiMx8ZBOkXGTlnH0F/9ov1xPtWwEqP9wAAAAASUVORK5CYII=
@@ -1605,6 +1605,8 @@
 28.1.3  - Added: V3X,
           Updated: LDU, THR, Treasure-Maps, NGP.
 
+28.1.4  - Added: G3mini.
+
 //==============================================================================
 //    Notes.
 //==============================================================================
@@ -2697,13 +2699,13 @@ var private_sites = [
       'TV': true},
   {   'name': 'BWT',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAADm5uZJRQb6AAAAJUlEQVQI12P4/x+EGtgZGpgZDjSCUTPDASCbEcZtBEoBFUBUAgDM+xMZ0lHWKQAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://bwtorrents.cc/index.php?search=%search_string_orig%+%year%&blah=0&cat=0&incldead=0',
+      'searchUrl': 'https://bwtorrents.tv/index.php?search=%search_string_orig%+%year%&blah=0&cat=0&incldead=0',
       'loggedOutRegex': /Cloudflare|Ray ID|FORGOT PASSWORD/,
       'matchRegex': /Nothing found/,
       'both': true},
   {   'name': 'BWT-Req',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAQMAAAAlPW0iAAAABlBMVEUAAADm5uZJRQb6AAAAJUlEQVQI12P4/x+EGtgZGpgZDjSCUTPDASCbEcZtBEoBFUBUAgDM+xMZ0lHWKQAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://bwtorrents.cc/viewrequests.php?search=%search_string_orig%&filter=true',
+      'searchUrl': 'https://bwtorrents.tv/viewrequests.php?search=%search_string_orig%&filter=true',
       'loggedOutRegex': /Cloudflare|Ray ID|FORGOT PASSWORD/,
       'matchRegex': />No</,
       'positiveMatch': true,
@@ -5005,29 +5007,6 @@ var french_sites = [
       'loggedOutRegex': /Cloudflare|Ray ID|Vous pouvez vous enregistrer/,
       'matchRegex': /Aucun message/,
       'both': true},
-  {   'name': 'Gemini',
-      'icon': 'https://gemini-tracker.org/favicon.ico',
-      'searchUrl': 'https://gemini-tracker.org/torrents?imdbId=%nott%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
-      'matchRegex': /torrents\/download|torrent\/download|torrent-search--poster__poster/,
-      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
-      'positiveMatch': true,
-      'both': true},
-  {   'name': 'Gemini-TMDb',
-      'icon': 'https://gemini-tracker.org/favicon.ico',
-      'searchUrl': 'https://gemini-tracker.org/torrents?tmdbId=%tmdbid%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
-      'matchRegex': /torrents\/download|torrent\/download|torrent-search--poster__poster/,
-      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
-      'positiveMatch': true,
-      'both': true},
-  /* {   'name': 'Gemini-Req',
-      'icon': 'https://gemini-tracker.org/favicon.ico',
-      'searchUrl': 'https://gemini-tracker.org/requests?unfilled=1&tmdbId=%tmdbid%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
-      'matchRegex': /fa-circle text-red/,
-      'positiveMatch': true,
-      'both': true}, */
   {   'name': 'G-Free',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJFBMVEUAAAABAwFcX1xCSEICjwJzdnMYLRgJZgkxjDFIpkhjvWOGz4ZXC3j+AAAAAXRSTlMAQObYZgAAAlpJREFUOMuNlM1vElEUxUcM3V9bhy6bV9s0rqovReKuyQvDEmnGlJ2PL3U5hpRWd7QK4o5aC8NOXQzD1kRg/jnPfcOXton9JZCZc+4995I3g3UHkkLkb5ETaSmErO3/qx89dQ3bpb/1lwfujKPqqn6f9b4/7HPPalrJdYujCEyvXHc3vwyCHg2hHftR1y0swpJV93gUuEzhc9QUi5Y11x3EuhCiMxGiuphQnOwY9QqfL9/F7mKlwceCAANUi72pwGLx6OIYAqRoKrilK0pxEi5x33j3aBQafyzTZqeSGApw0aiHYVNsS+nL9BbvJPYCNnpKhf1zCZ5fylfGeNxlw1cqlzNG5ofkhaXoNKFvhwqcy7Qmuy3LMMqiLwTqRkPlSJkmoMpps1RPMm2OedbQMOq6xh2ZQM5pKD84Iap4dt5KljOXM7WhVCeaXhNteLRlJWDEcp31yQnBOFwamQvsNIiuNcXGvpVYZyNjzq+na7Q0iI1OGA5b2j77TTSPSlIKRg3QaTj9RiAeblHKYdkf0vvw6yEBrEt5GLZDNU2nDqXaDhnqmvADNSkCKU1zINgwnnDBjM1PBBCxDuMeVUyyaRt7/J2lh3wefEFvWqb2Fy65kA8qQTaGfAg0GwEbSmNbM73ukd2LDQ9J2M1iXtCGg1uPjZ/aJD2IHzg0e5sIsf12C6bSPCLOqjjUV/ptkFMgy0lxFqqyZ8rpK4PGsjFJTFA5h0WnrjzCTosWqijVABzEo5ct9FoZ+GRX3vY1XhXl/PBgpRV2aQGCbnVKN/4aNAH7wLoJ3rYd6//8ARCX27OsDBPsAAAAAElFTkSuQmCC',
       'searchUrl': 'https://generation-free.org/torrents?imdbId=%nott%',
@@ -5040,6 +5019,21 @@ var french_sites = [
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAJFBMVEUAAAABAwFcX1xCSEICjwJzdnMYLRgJZgkxjDFIpkhjvWOGz4ZXC3j+AAAAAXRSTlMAQObYZgAAAlpJREFUOMuNlM1vElEUxUcM3V9bhy6bV9s0rqovReKuyQvDEmnGlJ2PL3U5hpRWd7QK4o5aC8NOXQzD1kRg/jnPfcOXton9JZCZc+4995I3g3UHkkLkb5ETaSmErO3/qx89dQ3bpb/1lwfujKPqqn6f9b4/7HPPalrJdYujCEyvXHc3vwyCHg2hHftR1y0swpJV93gUuEzhc9QUi5Y11x3EuhCiMxGiuphQnOwY9QqfL9/F7mKlwceCAANUi72pwGLx6OIYAqRoKrilK0pxEi5x33j3aBQafyzTZqeSGApw0aiHYVNsS+nL9BbvJPYCNnpKhf1zCZ5fylfGeNxlw1cqlzNG5ofkhaXoNKFvhwqcy7Qmuy3LMMqiLwTqRkPlSJkmoMpps1RPMm2OedbQMOq6xh2ZQM5pKD84Iap4dt5KljOXM7WhVCeaXhNteLRlJWDEcp31yQnBOFwamQvsNIiuNcXGvpVYZyNjzq+na7Q0iI1OGA5b2j77TTSPSlIKRg3QaTj9RiAeblHKYdkf0vvw6yEBrEt5GLZDNU2nDqXaDhnqmvADNSkCKU1zINgwnnDBjM1PBBCxDuMeVUyyaRt7/J2lh3wefEFvWqb2Fy65kA8qQTaGfAg0GwEbSmNbM73ukd2LDQ9J2M1iXtCGg1uPjZ/aJD2IHzg0e5sIsf12C6bSPCLOqjjUV/ptkFMgy0lxFqqyZ8rpK4PGsjFJTFA5h0WnrjzCTosWqijVABzEo5ct9FoZ+GRX3vY1XhXl/PBgpRV2aQGCbnVKN/4aNAH7wLoJ3rYd6//8ARCX27OsDBPsAAAAAElFTkSuQmCC',
       'searchUrl': 'https://generation-free.org/requests?unfilled=1&tmdbId=%tmdbid%',
       'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password|Mot de passe oublié/,
+      'matchRegex': /fa-circle text-red/,
+      'positiveMatch': true,
+      'both': true},
+  {   'name': 'G3mini',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAA0oNkplNE6q+JEUZ4hiMk8XacZe78acrVaw/Ava7JKteY2hLgXZpkseJ8tV5Xp2NByAAAAAXRSTlMAQObYZgAAAwpJREFUSMe1lMFLFFEcx99qoqJuzg5lmkT7Qo1l7dAQHtbDHh578JIsjeuhwMMygRB1qGYugYjiEARtngYhPIjEXCzBwzYSRbBgXZbISye1U3XxT+j3fm9s3uzbZU99D/N0fh9/39/3NzOS/62Pbeof2tS/tqn/GmxVWcJr716r+jO89q0LTpWN18TGZKs6/mG/N9S8nLQf4ent4qmo33bwrFbwVHRi23V+Dm+U4FSVcsQAB95EM4PEK8fGhL3erWYGBxVnDe/3eXu2agC2867L7ye8XUii1r3rrruEC6jYocGxVP/jTYk68dZLtrjXK70MndXdN+4LXMDGRGjQ91paXxB88V3hNMST4ChHEfA5GPF9fAO8qTUwwFFeRvUO46bvb4qAa2HCqkciXTNq/o4I6IYDDMsNkvr0os9Pr+K4jggVyA0SWs06xQCwKnEnCN5KQHrUWsAndClcRTIXBFKEnnTN4gNW912xCqLngn0iZcjyBv1BxQ8NfhpGzGF5jje4HGR8ty5CG0ZOBopb0KAz2IdVCAMDJH9zpQJc+K59/PWTxoF3Ub17jkGD3PtF/xQNNARyErCSJ8TI1UIDTdPQIwK6yrAYY9oSBscaKA50Mx5s3FpAmp4B0aJ+cAdj2xKJaBoAnjR6m57nSYc+bT3ECekNMGkAnuZJQr8oHGgd5hHA1X/AY4iu1yycQDzbFEnIHVYgmh6OIIArKqChg9CJNgiAlOI7GUinChFA0wDo0h7OQfjRGHAEz0MGINwoy5NQA5SCZyMwEgEddJIDqQg4D/cyEbBMZ/kTjf0L7ZIBOgZJFSCLgHCADweex2wMKGbZ7bP3D1bcDQCJAeYYKxDU6j24fKPahRgwYNIy28SfwqBp6CPLLG6xByTKQelSI3CHzdTPDKE+QeI6NMcZc8IPEeo8ScOUWcbuz+MbahYpzcTL6FFmbNUs2SaIju0owCEMwWaemFxF0z9VgB4zwxhbROLuNiZWWmwBUfBBlkWaCVpwWSDVANdXrPEWUl0ltrEDaa3k7zIjqv4CTU7yfDfjyKAAAAAASUVORK5CYII=',
+      'searchUrl': 'https://gemini-tracker.org/torrents?imdbId=%nott%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
+      'matchRegex': /torrents\/download|torrent\/download|torrent-search--poster__poster/,
+      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
+      'positiveMatch': true,
+      'both': true},
+  {   'name': 'G3mini-Req',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAA0oNkplNE6q+JEUZ4hiMk8XacZe78acrVaw/Ava7JKteY2hLgXZpkseJ8tV5Xp2NByAAAAAXRSTlMAQObYZgAAAwpJREFUSMe1lMFLFFEcx99qoqJuzg5lmkT7Qo1l7dAQHtbDHh578JIsjeuhwMMygRB1qGYugYjiEARtngYhPIjEXCzBwzYSRbBgXZbISye1U3XxT+j3fm9s3uzbZU99D/N0fh9/39/3NzOS/62Pbeof2tS/tqn/GmxVWcJr716r+jO89q0LTpWN18TGZKs6/mG/N9S8nLQf4ent4qmo33bwrFbwVHRi23V+Dm+U4FSVcsQAB95EM4PEK8fGhL3erWYGBxVnDe/3eXu2agC2867L7ye8XUii1r3rrruEC6jYocGxVP/jTYk68dZLtrjXK70MndXdN+4LXMDGRGjQ91paXxB88V3hNMST4ChHEfA5GPF9fAO8qTUwwFFeRvUO46bvb4qAa2HCqkciXTNq/o4I6IYDDMsNkvr0os9Pr+K4jggVyA0SWs06xQCwKnEnCN5KQHrUWsAndClcRTIXBFKEnnTN4gNW912xCqLngn0iZcjyBv1BxQ8NfhpGzGF5jje4HGR8ty5CG0ZOBopb0KAz2IdVCAMDJH9zpQJc+K59/PWTxoF3Ub17jkGD3PtF/xQNNARyErCSJ8TI1UIDTdPQIwK6yrAYY9oSBscaKA50Mx5s3FpAmp4B0aJ+cAdj2xKJaBoAnjR6m57nSYc+bT3ECekNMGkAnuZJQr8oHGgd5hHA1X/AY4iu1yycQDzbFEnIHVYgmh6OIIArKqChg9CJNgiAlOI7GUinChFA0wDo0h7OQfjRGHAEz0MGINwoy5NQA5SCZyMwEgEddJIDqQg4D/cyEbBMZ/kTjf0L7ZIBOgZJFSCLgHCADweex2wMKGbZ7bP3D1bcDQCJAeYYKxDU6j24fKPahRgwYNIy28SfwqBp6CPLLG6xByTKQelSI3CHzdTPDKE+QeI6NMcZc8IPEeo8ScOUWcbuz+MbahYpzcTL6FFmbNUs2SaIju0owCEMwWaemFxF0z9VgB4zwxhbROLuNiZWWmwBUfBBlkWaCVpwWSDVANdXrPEWUl0ltrEDaa3k7zIjqv4CTU7yfDfjyKAAAAAASUVORK5CYII=',
+      'searchUrl': 'https://gemini-tracker.org/requests?unfilled=1&tmdbId=%tmdbid%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
       'matchRegex': /fa-circle text-red/,
       'positiveMatch': true,
       'both': true},
