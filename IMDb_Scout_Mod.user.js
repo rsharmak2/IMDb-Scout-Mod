@@ -1549,7 +1549,7 @@
           Renamed: SceneNZBs to Treasure-Maps
 
 27.0.0  - Auto-search works again on sites protected by Cloudflare challenge. [you must still pass the challenge by visiting the site]
-          Note: Currently, partitioned cookies are supported only by Tampermonkey >=5.2.0.
+          Note: Currently, partitioned cookies are supported only by Tampermonkey >=5.2.0. [edit: Violentmonkey >=v2.50.4]
 
 27.1.0  - Partitioned cookies support for "_Check URLs"
           Added: Sous-titre (FR), DupeFR, NGP, m2v.ru, crowdNFO, Tr4ker, MoviesMod
@@ -5207,7 +5207,7 @@ var usenet_sites = [
   {   'name' : 'Usenet-Crawler',
       'icon' : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAFVBMVEUAAACItkGNvEOzu6aPp2jy8/HLzsYWyJH5AAAAAXRSTlMAQObYZgAAAWlJREFUSMftVMtOwzAQtBQ3dztR7mkqzjQEzqRJc0ZC5Uxp4f8/gVmvk24DDgqVeuocZi17vPaOH+qGq+ELeHGtN7Q+fYipe0GkDHDvBGtTm0ypPToSnRuzigx6SLDsBbnNEHJjCy+w1ogMJU2F4JQB5ASWBDySsa7QhgSgcQa/B7dEyhmWgBegVfigQXlEpFrAL4FWp9QRodEpOCJSO4B92BF8WAzkMrxjmKd2fRgw2sNdv5UBwihUQUZ9wCghGPvAQQgCTk5lKOdlkPfhVdwHIXgA2IcDWo/QITwJgbV28MFaWgLh9zJLUeblVczIELgwQtBWTX/cTVt1qLat5HEHLowQpIDfQ13XmLpHaKZ9mLoPia826EP2Dx/sXz7UwFkVR5SVzPCBHw7Rs3w4mnpiIj6LDWgrH44GrSIa4yo2oG0p/4f87H84CRLxP8gfRmZYix8mIJjKkPzYA7+LA5F8FzF1O1I3XAvfw8WDk45T+vQAAAAASUVORK5CYII=',
       'searchUrl' : 'https://www.usenet-crawler.com/search?index=3&search=&cat=-1&sizefrom=-1&sizeto=-1&poster=&group=-1&tvairdate=-1&grabs=-1&pass=-1&audio=-1&subs=-1&pre=-1&imdb=%tt%',
-      'logedOutRegex' : /Login or register/,
+      'loggedOutRegex' : /Forgotten your password/,
       'matchRegex': /did not match any/},
   {   'name': 'UHD100',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAA0BAMAAAA3VgbYAAAAGFBMVEUAAAAEBAHNpBmyjxmZexrrvSVwWxU3LQx1VtTdAAAAAXRSTlMAQObYZgAAAdRJREFUOMvF0UF3ojAQB/C89RNMZclZELmuTCpnSCrXPrq4Z7S25wD7/PqdiVDTWi+99P80QH6ZEBIhfkXvSZpLHoUQfr8fIWbKfAgqjZz7RxG18GWC5iaFjUhuU/NNksZUMJiTMVu+HWiZdqo61hbCv9A1r3CkkcluqNuR7p4AYAHzBuCuBnj4B/93EEaf6cnRvP5E9Ugp9dsz/Z6qti97ui1zovaa4om8CdcQ0ITB8kyNR5IoHimlvbVu8e79YeFovuRl8OAzyaSSBwtBZKGj//1OPuQjwRBhBVLjRiLmPSJugMmdl7TX2xsxcX6c8EaIbuXblPElfuG2Grh9HXyqrKQ2DduO2sDuPVKO2i4No8geFwHPM1JSEMWwX0G2pKPkcZgxcQE9raDcwTGFLIUS8QNRzxK6BWQr2CPlitZMnUf8rgXTvGDqEZX2aA0ldRauRWW0N2HOK+wK0Dn0hvJOMaZMfc50ILlUIa6YDjn/SBQyIWZchbbPpVZwqCS674qRY0EjtkERKt32ReCO0lFWnewJcSPts9EbeSoxojhChYait8/uQUfn7cUxTHzlgomoQ3ENcrIRiDIm5RVMwHs4M4ZlJLzkjxDozeSbEGLGvX6mojeMyOEYfAedCwAAAABJRU5ErkJggg==',
@@ -10738,8 +10738,8 @@ async function getRotten(rott_url, rott_rotten, rott_certified, rott_fresh, rott
       if ($(result).find('#media-scorecard-json').length) {
         const scoreTxt = $(result).find('#media-scorecard-json').text();
         const scoreJsn = JSON.parse(scoreTxt);
-        const x = scoreJsn.audienceScore.score;
-        const y = scoreJsn.criticsScore.score;
+        const x = scoreJsn.audienceScore.score ?? parseInt(scoreJsn.audienceScore.scorePercent, 10);
+        const y = scoreJsn.criticsScore.score ?? parseInt(scoreJsn.criticsScore.scorePercent, 10);
 
         if (scoreJsn.criticsScore.certified == true) {
           rott_state = "certified";
