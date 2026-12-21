@@ -1,7 +1,7 @@
 // ==UserScript==
 //
 // @name         IMDb Scout Mod
-// @version      28.2.0
+// @version      28.2.1
 // @namespace    https://github.com/Purfview/IMDb-Scout-Mod
 // @description  Auto search for movie/series on torrent, usenet, ddl, subtitles, streaming, predb and other sites. Adds links to IMDb pages from hundreds various sites. Adds movies/series to Radarr/Sonarr. Adds external ratings from Metacritic, Rotten Tomatoes, Letterboxd, Douban, Allocine, MyAnimeList, AniList. Media Server indicators for Plex, Jellyfin, Emby. Dark theme/style for Reference View. Adds/Removes to/from Trakt's watchlist. Removes ads.
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD/AAAcAAA1AABEAABVAAC3AADnAAD2AACFAAClAABlAAB3AADHAACVAADYAABCnXhrAAAD10lEQVRIx73TV4xMURgH8H/OnRmZWe3T7h2sOWaNXu7oJRg9UccuHgTRBatMtAgSg+gJu9q+kFmihcQoD8qLTkK0CIkoy0YJITsRD0rCKTHFrnkSv5e5c88/53znO+fiPwvsvrN038cPNqrG9pJmHkRVnPcpaTlHJY60cfPSpsrzl1LKihrmLvxhCM2i3OHvDx0d+H7e3F6JBv5iZMiJfhFTfPYDMHrMImpwimWWUdSgDQkbno7fFpUPVgh+pHFbZR4SovSctDCM9Hac9IKd9rO8EevtBCkXgY5IMmgquwypP7qqfcp/Tp4KLONDVsWh3RSBB2rnZfit69ocUdqLn2prrRZYM0Jg4JibamKsqe7gfEh5GOAfeYJjVHIPZvil97rcXkMog30byWRwXYRWoxHbzNFHJJpAarO8NdEBBsdCaP3WMJltTmQd4zlnekTq9Z5dgACwAlrpK4BxdV5mvLuspRgMSHbCIFF0iS8MZ5S8oYBYKY7rByC4dDM9uSIUmPOIwxgQBoYeF93auP4qFyPbIVXziWeGTH1EFM57kJo2hqQju6BwIyRf6RmCjdT4JOdiwNgiH/PPD3qoqlsNaXRd+fKtFfECxlZVNVF9SOsgTZEr2TUjJJbyeNX1IZrKIbyGlBABfpQPv2UDrly13LkJXDVhpQ5MhtGwcyF4HKjlU4E8xwB0AvDjd6AGmevZ87EcQRHgcO52e9uNsYELOrAa/Yh81YlmYLQJ5HWyq0+kzQ/DQKEusg6CRI27ryy8nReRS0wsoetkmRwogHSprliCckfEjXG9yAQc74J0WB99vu6DF3i3pMucsXM6tpBbxd2mVJAwXwGogNRBvGRA4jtHKTXkAIwLGCR/mT4Lh75oneQXXP9sAYfGRDCsnw7pX/jRZkU3M44kjw2l5zRIzb4CbZ8dULdL6wbNPZOpK0B6gN1UR1mdoxAaL/GrWiLPL3SEwW9YMTU/d64BtLahAVyucWhj9Mm8ign9IfQaBtd2/GbvCAEBpG5eMcrj2I0ktpKLeaqXQ3Pst42KGIshpdTmQLAeTgFGJ2wvh+tayMOR0n1RZ8B9z13vnOPBnsBq4E1ffgZpPFZHWVpO2cvhjYpOcbBd5TlhpDu5zq9mHGZcVi0y+VFkcFkDdyKJfTt99wEyHSEzDM90KH0nexpwZHJHKYYhjzlwGe0pP/IKfxociaEb7YDbi6KGJY1R2cR76E6NAtXqY4pPH3plLcl8LD7V+cOLUbUWRFZRPTAbVZO3mxK18Xc1ZaAiS8ARJXpZliXAomR94siiiMx8ZBOkXGTlnH0F/9ov1xPtWwEqP9wAAAAASUVORK5CYII=
@@ -1609,6 +1609,11 @@
 
 28.2.0  - Fix Rotten Tomatoes ratings
           Pass header to all requests
+
+28.2.1  - Moved to the icon sites: Tubi, StreamCloud (DE)
+          Removed: SCLOUD, OK (RU)
+          Updated: ANT to use API (needs api key to be set in the settings)
+
 
 //==============================================================================
 //    Notes.
@@ -5883,7 +5888,7 @@ var streaming_sites = [
   {   'name': 'Filmai (LT)',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIBAMAAABfdrOtAAAAGFBMVEUAAAA/Pz9nZ2eHh4ejo6OwsLDU1NT///+O1Cw1AAAAgklEQVR4nO3ZwQmAMBBFwRRhAd68WoJgWtEStH0rWAhskCjzCvhzXdhSJEmSJEnSC021qT2FLHdTFwQCgUAgEMgQyBl09ERSWxAIBAKBQCAQyIeR4N5euyJBGwQCgUAgEMgYSPCVnbsiuTEIBAKBQCAQCAQCgUAgEAgEIkmSJEn6cw8ugFUVBMyGSQAAAABJRU5ErkJggg==',
       'searchUrl': 'https://filmai.in/?story=%tt%&subaction=search&do=search',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
+      'loggedOutRegex': /Cloudflare|Ray ID|Registracija/,
       'matchRegex': /Naujienų nerasta/,
       'inThirdSearchBar': true,
       'both': true},
@@ -5921,15 +5926,8 @@ var streaming_sites = [
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAgMAAABinRfyAAAADFBMVEUAAAAJR2KbtsHN2t90IGJhAAAAAXRSTlMAQObYZgAAADRJREFUCNdjCAUCZGJpFojYCSSWPQUSq6cCifUgYtVVkMRSB5AsA5BIARKhASDCAUQwQAgAJK8YHJEJIrAAAAAASUVORK5CYII=',
       'searchUrl': 'https://kinox.to/Search.html?q=%search_string%',
       'loggedOutRegex': /Cloudflare|Ray ID/,
-      'matchRegex': /Format red/,
+      'matchRegex': /\/Stream\//,
       'positiveMatch': true,
-      'inThirdSearchBar': true,
-      'both': true},
-  {   'name': 'OK (RU)',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAh1BMVEX1giD1giD1giD1giD1giAAAAD1giD1giD1giD1giD////1hij//vz+7uH1hSX+9u7+8uf938X3lkP2lD7+8+r2jjT81LP7yZ76xJX5sXT3nlL2ii3/+/f/+fX7zqj6wZH6vIb4qWX2jzj1iCr++PL95tL827770a75t375sHH3m037zab4olql9BFjAAAACXRSTlOq8u3mGwCuKicTfRAWAAABDUlEQVQ4y52T6a6CMBCF637nQCuyKiAouN/7/s93h4ZoSUZJ/H6w5HxtM52MWszVjN4wU/OF+pnSB6YrpegjSzWhAUUx/J8MNmgzDeisJQdXyDUsOpeFZo2edSMKFUdxlsX8qiTBnHhpQpTwRicjCBGv3BKz5Y/oG8GUQMBHFAFQSkfQFWzUNedIxSqKGD37SBTob9/nR5IFClMf8NOQZCHxiLzHg58mkYQD/MquDX9L1IIQ2y6cz7YjsSBc4ZAKgrlp9Oibkas4aht3VcrC3e8E//5O2HFujZ0s2HyzsYYk5Ohyz+sM5NJF2ZzIGgdBaAJcOGfjguDVTmdwvPDZtNYZnOXY6K1Ghnd0/P8B+RIrHD4HfX8AAAAASUVORK5CYII=',
-      'searchUrl': 'https://ok.ru/video/search?st.cmd=video&st.psft=search&st.m=SEARCH&st.ft=search&cmd=VideoContentBlock&st.v.srt=All&st.v.sfd=LONG&st.v.sfhd=off&st.v.sq=%search_string_orig%&gwt.requested=xxx',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'matchRegex': /No search results found/,
       'inThirdSearchBar': true,
       'both': true},
   {   'name': 'SerienStream (DE)',
@@ -5941,14 +5939,6 @@ var streaming_sites = [
       'positiveMatch': true,
       'inThirdSearchBar': true,
       'TV': true},
-  {   'name': 'StreamCloud (DE)',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEX9/vwiXbE1b75Gf8Zcj9GLrtnZ6fvE2O7Yo1L8AAAAUklEQVQI12PABthDQhPAjBAXlzAQzeoCBCAGizEQhDMwsAUbg4ADQ7GSkpKRkpIqg5MSGCgzKCkqKikKKQkzGAqCgQhDIIQhxsCqCKKFExhwAwDALgv/lINodwAAAABJRU5ErkJggg==',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'searchUrl': 'https://streamcloud.forum/?do=search&subaction=search&story=%tt%',
-      'matchRegex': /item-video/,
-      'positiveMatch': true,
-      'inThirdSearchBar': true,
-      'both': true},
   {   'name': 'SuperEmbed',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAABBVBMVEUAAAB8O/NrMvB7O/NlL++NRPd7O/N7OvN7OvOQRfd6OvOSRvdxNfF+PPSFQPVpMfCNRPaNRPZpMfB7OvONRPZpMe9qMvCMQ/ZpMfBjL+6LQ/aHQPWEP/RpMfCLQ/aSRveAPfR2OPJjL+6TR/djL+6FQPWQRff///98O/NvNfFtNPCIQfWMQ/ZxNvFqMu+ORPZoMe96OvJ3OfJ0N/F/PPOPRfeGQPWBPfRkL+6EP/RmMO92OPKHQfWKQvZsM/BzNvGDP/SCPvRrM/CRRfeSRvfm3P3o3f3Vv/zBovmfc/akdveZZPbEpfqoeffKrfu4kvmuiPiJUPTj1P3cyvyOW/TRuPuYXPdIdUHHAAAAJ3RSTlMAEK0XxURVHAarP8PFwJTz8uPj0nx8cnFIQMnEqZX58PDw8NLRs8l5o4zlAAADQUlEQVRIx43W6VYiMRAF4PQCiMgOwrgv40Rw2BkQRGkUERcQ3N7/UaYKCmKTBPseDv++k87tIoSpY/hSwZ14rFSKxf8EUz6DeU4gs3tw/RdSgvzD9EOZgCe6eda5uLi4Jk387q4f9P1MdxuNDmjBSQMPrefWXqvV0Ot+0NJb/5HjtIDLGoP60K+hG5Fms0e6odP9yIbKGuF6E3RvoTsaHTJkayXr9XVabPzUktZNnteX2llf26mxst/w+blbt9bokHvfkQpgwX8qPeJ6R5WKpNeW7hc2cFwR2ktt/UMx6ma1WiWtqU0qPbic56uq0F5L9xHeql0hrxCfDh9ERrraQrRwrebSQ/49o/HkS6VpabPr1gO+msH4S9ZBtFa3S3rOAQ+eKaMFHytKtwBvFwpuDXhR2xPnL4/Dd84fFBvPYF0FCOoaacSkETvOK+evitqgMqOQExp55R7xnCPuOZ+cPylKLxksm8vNtHh0wBXSiJu9WYOv8qz6WDqfgwiN+J7mZY6n9M6kWU0xM7+qEZOe4RF8jaFwadKDbCu/qgFj6Qtcf4FV3zj/kmZ1hyVu5lrUhpg04GEd4DPn7/JPPM6iN6jzQiOmaZthBycMFnckHWPFW7fuIr4ijRhW/YS+HMUBwYqkxcYRk34EDCOCH8UBccCikgZMszrDDxwzVfzEYyxRBA1caMSkEQ/QfqoOiDizy0WI0ISRzzEUDXWrTuUdZpbnWtQ24RN643MMeVOeynssXZb1cl4AvyCeKE/lFMuWJS2mDfAbYkd5KvuYUV7qW0k/orx/HynP1Y7BmN0m7iodOeGx5lTexWOo3QYubRz1HH/ACxdc6Axgq63X2PaHOFfdtVkMYl6qNHJceAilq3TvjGF+Xer0B87lYtpW9SabxXbr22/6adqtqXUYIC2NWl868lXtYxQTtOLRZS34nvhzP1mvu5I+CrBl/GB1tSm16yK470WL2iLuq5QtaeA6HV65Qhq/hSauLT1pSNdH0N5qS1pMimF702FDeWWG1n6ubX9Dd1k/kWtz62M/08YyEetn1bTYuvyySSsefWtTpwTXTLoJ1EMC23bbrfNb2wHmOUY2bdqJaLkcTdhmOmswZf4Dp1svhdsq4OUAAAAASUVORK5CYII=',
       'searchUrl': 'https://multiembed.mov/?video_id=%tt%',
@@ -5960,16 +5950,6 @@ var streaming_sites = [
       'matchRegex': /Not Found|semi-working at this site/,
       'inThirdSearchBar': true,
       'TV': true},
-  {   'name': 'Tubi',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4BAMAAADLSivhAAAAGFBMVEUmJi34Mzf1KWT8PCH4TyGqMS3XPyexKFH+E2IbAAAB4klEQVRYw+3Vv1PCMBQH8IqHrMZenWkWV70H7h7IHPXAtRzQmWPx3zdfLj/oC8SDTX3foYQ0nzyaQCgkEolEIpFIJPn053OTuX2llDp9fzqdzro9N6o6A0+7PUsMvxD37fDb34fPf+bLV3uWdP4JXM0Ruw+4uizadhNw6EZzbjoYQf03pcj3r61zq73AFBu+zykuOQ55gc5jVZ7A9n7zI1bH8Yu9c38pVkhzEUZhlM7gIsG4IvSkXGmOw7tTeDTZmP4SuOK4p+7qbQ5P6BXvoe8TrLXO45H7KdqYDH6vj+FxOAVUk8O6TjE1cXHyWNcp9kcIWB5r379ymJ790XcOHh3BFa7l40lsPCaaWTzhuCRiOGkDg62JY+J4eASXYJiis2AMDyx44BOhDpHd4A8iMnGrHhNswyfC0BL4Oo7FMdMwXABvHY5tWwaDbsg/NBQZjneuHKJ9+wrYONKg5wOtguOeE4MtJnJtpdxxBoJZFngdJ3igXYaYaJ+7GrgKBaldEUEluNA+BxP5IwsPHWNS3PPCfW4Epf2XJWRcBJyWHqK0x/j6s9Im4rT0A9Y+4PALiYVTHIU+aCuUiRvstjvgVG9Z2+vV3hqGYwY7/eXbn6Hd+bt1adu2KSQSiUQikUj+fb4B4n/CsDtPLf0AAAAASUVORK5CYII=',
-      'searchUrl': 'https://tubitv.com/oz/search/"%search_string%" %year%',
-      'goToUrl': 'https://tubitv.com/search/"%search_string%" %year%',
-      'loggedOutRegex': /in your area/,
-      'matchRegex': /title/,
-      'positiveMatch': true,
-      'spaceEncode': ' ',
-      'both': true,
-      'inThirdSearchBar': true},
   {   'name': 'VidSource',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABD0lEQVQ4ja2TvUoEMRSFv3sns7nbC4KtheAKNhZbW4mlpY0P4FYWgiLoFgpa2/kYvpwussciM+P+2TiekHCS+3cuSUwSfWDjoF+GcSBJSPoT917V2xZyDPj8mC0ZcgzWnBd9Wru9P08E8DWb8fL0xt30EgyaZQFCgsf7V24fJt1pAjArM4Y1XhlgG8INSUTUuIPmICC5gzUZIhLu/psAhJGjxt1RM5K7YWZFQdS0+02QROSEuyEaBWaOexEduWRvW1quDtJPEQFzWWmhDcqRqKoSuaqi3L2RGwVzwCXs+uTo/17i1fFux29O9zo+PTvYyM/3t+Sj0U6XbJCrjg+H6w9pFSlV2MXhdq8WrO93/gaUmJF4CshtQwAAAABJRU5ErkJggg==',
       'searchUrl': 'https://vidsrc.sh/embed/movie?imdb=%tt%',
@@ -6441,11 +6421,6 @@ var icon_sites_main = [
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAGFBMVEX9/f4HIS4bNUI0T1xDXmrL1NlrfoecqrHL5BjxAAADK0lEQVRIx22STVfiMBSG3/kI3U7qObq1qeJWaIEtQ4tuy4e4rYjjNqAz/v15c5OMU+XJaQhp8tx7k2JXH2P3KzbUN1VZlvUnbgI0VEVR1NXHVlHjwE1dl0cV5J+BVEehBlxYkLL+0PxMOUZNwxFFeetnguGz4o998SNUXPBJMZu/Iik6BireKa5wDaxkDNY8K4Zs3FDE1vSselNuRgzVB0XR4hXPb1NRoCJDoQjMJsDt9wZrxanSGzqKfoOkfUv6ql13DFExtMwPb8uhbdXMGUj+n6KYgxHwe2Vsi/VFxyCKPt8nU2yS554FFajdrlyaE+UMgG8uC/zhqNc18DieQH7xed25YRINAR4hUdcgjRvVBaTGaMgb+Age9fiai2F08ALTIkYQXtpt7gwz20uHZmgGV37fCJ7vk8QMIV8Ntjk59WqWJyRXWOViGDEsBZkN4pBA1WBrDCo5W5jcRHP4fbRIcjGMQRamHyP7TFc8hqWhoSjGjQt4YuFZ+UQu2c2cITMXotghMJEEx64zBCY93VxGs78oUlnnYmI0ZBqHOZOeQFiCHGT1LBi0xbblG38Kt3zWc3HlFNCgsynvnRd8KbPXTLDvXSYY0nPOc+4lXJTiRxkjSA7mzOV4hd5UilFb6ws10WBO5YDnYGnqXBKMEcTAHo7t01eLr3YdqlHDaDDxlip7iR2v0NNLvUEWeGlycVCTooFnkUUDOQ+bypvcIjA0wTBwZSgBK/2kAj2TCTQ4eGvykxZGkL8xhyys1YRdgJlJoyGSdjDyyDlEdLdFeJKxddCB9N1wXEDDUYU+agjEQTSEDdK7R/qPhpPf9w9Z9rzW+vn+/qD15G7TMegpoFLdQGt3b4MzdquOoTmMe/oE+KnbVdks2mQwV50c8MDAZ4nd63avp8tmz9UPwSD1N2qdZeffrr9ou9B2iYHWdv9/DpfARreLHz3m0OARmea/aJC6x3cYNPtTpVulNmnHkLmyDWNW4OZBu+QhMAeXVjSQu+0FxiB75kB9LxvFKmTBSQOoH0lq7BcJ3T0HTfp36mG05Aku5xL6Vm2yd4MsDJ0Qh9FwlM/fwztph7/J5ST4nkWzEAAAAABJRU5ErkJggg==',
       'searchUrl': 'https://mag.sapo.pt/pesquisar?q=%search_string_orig%',
       'showByDefault': false},
-  {   'name': 'SCLOUD',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAgMAAADXB5lNAAAADFBMVEUJBAfwRERXGhywMzRAtQvFAAABIElEQVQ4y+1RMU7DQBA8iCiM5DJPcAFSRJUankDBYBcR+AmUiIb7hHuXyA0VvT/hnifQUJIwM9lIhi/AFp713M3uzl76czG8/MQL4F24CjyegFoI4FZECfhoJRxJrJVcp9QJGxKTko0V1hySQqBiC36VlHDkdMSKBZMKeHpTVf5IlteodbslQR2JDhs1eCBB3TDkya1F6BpDh+ly96GitSwE77bso7pXYd5ziRiDsId2RlQ2NSMW1gQRG2O46CFeZWpGeFmj5zgf+nSCRmVGT7rk/JXWxvsdUV5448ZjLjWddCVqS7jr/owHcvusTXG++4lIt45c7DEG3cvi6SYngY1ezklgO3vbQsqsV/8E7mSAvR7t5HS37Y1f25z+41d8A9SHi1Kvc3AvAAAAAElFTkSuQmCC',
-      'searchUrl': 'https://scloudx.lol/get-search-token',
-      'mPOST': 'search_query=%search_string_orig%',
-      'showByDefault': false},
   {   'name': 'ScreenAnarchy',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACAAQMAAAD58POIAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAGUExURXoVA////7XVBmYAAAI8SURBVEjH3dW9jtQwEABgW4POqdg2RQ6/wpZXnAiPwiNsuRUOT0B73b0CJaURxZXX0mFAokSRrjhLrDJ4frybNaJFwBWr5Mt5xh5PHGP+j7+phdhCamFu7u0vkFs4NAC/hY2mc4sORdQHChtE+RevEBAl37h0OgLlUVh6jl0AJ34i4AgiP1muNSZHtR8UPEFZFtzhwrFGgpLG3WvwQFAmvfnUgK9A93TlsYFRwTLgGSRHEE4wQYWDVoMrgiswtLoKQAMr5Ao1mwCeg13DLBexhaUFHsSlfZh0cVnhsQIy/JD4QYpc4EFglGhlxV9XkAneC3hZVYHXAk5KWPZLVwGSZoPf67IYJo/fKowKsQKPiStgieMKSBTqC1LmHjDa2yMEgfEIIyYq3EjFA9oMhukMPq9gWUFSCFILBd5GBs/diDyjuyPQvgQCbrN8bKn7Ft4IHGp98JZ7l4H3Bb3AUmEZabgAV/DAwO0p+5LDCfgFmoNOctIaJzwBT2SSt0zaq6RZ7BpKkKyX8ss3sgNBOhLSX3mIlmk9Nz6WYy6Y/or6dDZofGIYGLb20fiZ4RnDZKMZduVnZzxDJEjl7Hxl/DsKOhfwCnzCMUQecsmwt1/MpcCwr2mHddqZrhTo7LPJXJvuJUPX/8ESPenNi1KmHXTAaeNFb2JZYoYBaLU2uhuT4AoK8AfFJvfREpRvAwMkl+0M2dHHgvoAdm4Pb2E+gpsdjd/BDQwC2fUuw5ayMDztXXfRw9bM0Jn0L3+3fwKL326n9SzYSwAAAABJRU5ErkJggg==',
       'searchUrl': 'https://screenanarchy.com/search.html?term=%search_string%',
@@ -6486,6 +6461,10 @@ var icon_sites_main = [
   {   'name': 'Sous-titre (FR)',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAz1BMVEUAAADcDg7jDAzdEBDhDw/kCAjkCgriDAzjCQnjCAjkDAzkCwvjCgreEhL81dXkCAjgAADiDg7kCwvkDAzeDg7ZCQnjDAzjBgbjBgbkDAziDQ3gDw/bFRXyiIj6y8vmfHzjDAzmISHhDQ3nKirfDAzgAADkDAzeDQ3kDAzlGxvpOjrkDAzlICDeEhPjDAzjDAzsWVnWEBDiAgLpPj7RAADiBwflICDuaWniCgrsiIjvc3PkDAz70tLwd3fZHR32qqrkDAzlCwviCwvkCgrjAwNgHAkhAAAAQXRSTlMAB2VQPPbZ1bSsoXwXDgvk4+HNua2KhnFLNi0iHxkSDe3s7OjcysjHw8K4sa+qkIJ6empoYFZPS0dENS4sKignEjKd14oAAACqSURBVBjTVY/VDoNQEETnYkXrhtfd3duF/v83tYGbEM7TzHnY7IAjishT17J8DYGwVwBgFhPRKB/gRX9hFIJEWBVqsKjO1LiJFGdA4lhsUpWBw7ZL6VVZmUnxW3pNE1wwQa8qs72PpyYTjSRAmkT0Hd4AfO6OMYdl2O7lzU/UaC0IKrXA0aljKlNPjttpt0mRmNxHu1ROPz3vLLBSt4hg88gGqQvkOZ54+AFSzw6iPe/plAAAAABJRU5ErkJggg==',
       'searchUrl': 'https://www.sous-titres.eu/search.html?q=%search_string_orig%',
+      'showByDefault': false},
+  {   'name': 'StreamCloud (DE)',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEX9/vwiXbE1b75Gf8Zcj9GLrtnZ6fvE2O7Yo1L8AAAAUklEQVQI12PABthDQhPAjBAXlzAQzeoCBCAGizEQhDMwsAUbg4ADQ7GSkpKRkpIqg5MSGCgzKCkqKikKKQkzGAqCgQhDIIQhxsCqCKKFExhwAwDALgv/lINodwAAAABJRU5ErkJggg==',
+      'searchUrl': 'https://streamcloud.ws/suche?q=%search_string_orig%',
       'showByDefault': false},
   {   'name': 'Stremio (App)',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAGFBMVEUAAAByW/NQWOspV+D+/v9MZed4ePC7uvgUSxSbAAAAAXRSTlMAQObYZgAAAY5JREFUSMeVz0FOwzAQheFQxL7jDdt6LPbIUW9QJVsEvQCFC7QSPT9vZqpMUkeD+EGVaj99Sbv/RhTfPxBtYwD9AcQEaSEQE3QrAGKCpgIgImhWBBgRA2gViAm6awWICWpqgJiglULAiBZ4HlYJB74P51WCfDB+NgSAhCgnGRyG3BKJkCwSBodzQ2xoJqBTnjIiJf2CCetgTJOQ9Q3k0oIgDZwz24EQDpqAzjmTmRkAY83Jug3GE85I5W23ybpASQRrSKQPyXnXbTiZgHsRjGB7CRXYm4QLODPxliuDqzzTTPyK92Yw6hvpwQ6Dp2Zw8gPcL4ij3P/4dwBCLIWB7wAQtdbChblCGGfgCy6VqCz3WEG4FMbaeuucKAUbDK49pvqtCjARVjmOeqWP46qA9VG0uv/SYc9CAnCi9KX2mOBDDHxWBZzQhf8jBZyQ4366lz8DnOh7nFq62ONwSVhyp58AlvXLBGgJzwEvBtDjfPCKg5DQg4aIARQBRsQAigAjYgA5EBAAggwICQDx4v7+F/vvmuxaMJbqAAAAAElFTkSuQmCC',
@@ -6531,6 +6510,10 @@ var icon_sites_main = [
   {   'name': 'Trakt',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAgMAAADXB5lNAAAADFBMVEUAAADtIib++Pj3l5iN/wfkAAAAAXRSTlMAQObYZgAAAcRJREFUOMut0zFuFDEUBmBScATIdfYIU+ybkVyY3hdAGAGXyEw6OgvZlpXKQoqEuERMQUFH46nTRIqS9z/veiepUsTV+t/nzzNjvzcvHWdEz+dEu01A9O2e9qf5W7oL4WpT8u5r4JH3XZhCfHgIkfoKHQqRDnk4rqi/CIE/rplQQPYylAOhEvGoX2zeNcJknk9+1WloRCAQP/wUGzJ5AvHdUb2RQDsh7Ex2buYshPlM2u3ELCCcNzQmCaoQi2PKD9jEC6EWplYE56kRoAz2fe8OBBZi39F1gtQFHiN3gtSMYO4E6cwBfun4CQSNGQ9amLguXgLHgeXA6J/uSeA/poJgcjsO8EdaaRuoJdonFUZd/8vbwDOaTkEZHaPrJlALo4z0wAAF0p5DFQ9UkFHe5dIBFUQj0PmPixOQHqgl0SqIupBPaFQmK4i9kY/sTaGGmL0cw/9I1JA64KDWkYsbEiUAQYJMcpRnFjdKkNFJoJhoyN8s9wNEQw637hwVgoT94ZoWEuTKD+0W2tyQChOqjg2p87FbQhYkghDESklNINqa8Ju4h0rvIKqBR6JTi008j2XYNOWHGm9R0EuA9gLZiNClrzUeAeJhSOeKK4MPAAAAAElFTkSuQmCC',
       'searchUrl': 'https://app.trakt.tv/search?m=media&q=%search_string_orig%',
+      'showByDefault': false},
+  {   'name': 'Tubi',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4BAMAAADLSivhAAAAGFBMVEUmJi34Mzf1KWT8PCH4TyGqMS3XPyexKFH+E2IbAAAB4klEQVRYw+3Vv1PCMBQH8IqHrMZenWkWV70H7h7IHPXAtRzQmWPx3zdfLj/oC8SDTX3foYQ0nzyaQCgkEolEIpFIJPn053OTuX2llDp9fzqdzro9N6o6A0+7PUsMvxD37fDb34fPf+bLV3uWdP4JXM0Ruw+4uizadhNw6EZzbjoYQf03pcj3r61zq73AFBu+zykuOQ55gc5jVZ7A9n7zI1bH8Yu9c38pVkhzEUZhlM7gIsG4IvSkXGmOw7tTeDTZmP4SuOK4p+7qbQ5P6BXvoe8TrLXO45H7KdqYDH6vj+FxOAVUk8O6TjE1cXHyWNcp9kcIWB5r379ymJ790XcOHh3BFa7l40lsPCaaWTzhuCRiOGkDg62JY+J4eASXYJiis2AMDyx44BOhDpHd4A8iMnGrHhNswyfC0BL4Oo7FMdMwXABvHY5tWwaDbsg/NBQZjneuHKJ9+wrYONKg5wOtguOeE4MtJnJtpdxxBoJZFngdJ3igXYaYaJ+7GrgKBaldEUEluNA+BxP5IwsPHWNS3PPCfW4Epf2XJWRcBJyWHqK0x/j6s9Im4rT0A9Y+4PALiYVTHIU+aCuUiRvstjvgVG9Z2+vV3hqGYwY7/eXbn6Hd+bt1adu2KSQSiUQikUj+fb4B4n/CsDtPLf0AAAAASUVORK5CYII=',
+      'searchUrl': 'https://tubitv.com/search/%search_string%',
       'showByDefault': false},
   {   'name': 'TV Guide',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAn1BMVEXtHCTsHSTtHiQAAADsHCT+/v770NL719n96+z5ubvuOkH+7u76w8XwTlTuNDv6xsj5trn2mp3zb3TvPkTsJS30e4DtKjL++/v+9fX95+j4rbD4qaz2k5b1jZHzdHnxXGLxVlzwSE782dr6zc/4sbT2lpn1gYbyZ23vREvvQkjuLzb83uD83t/3oaT2kJT1hYntIir5vsD5s7byZGrxW2Duil/bAAAABHRSTlP+23AAe8mkKQAAATlJREFUOMut02dvgzAQBmBDXwM2K2GPhJI9mtXx/39bzylEasvoh74Sd2frEZI/HHvSNfSFafoT0zEYnWnDQGMYDhsDUGBvfEsMyoKGVdIAlz/yQp+pwIYGH7/BXBUJQMmqBXI6ndp0Qc11qF+BPbUsaoGKSTeqB9RXgPpTgS4QZTR49+NHJ0BJQyyp5Kwb1DQ4WyobdAPknKdLOh36wIzfY6APhF9g2wtgcEp6/AF8y7KasbIoazxAT/4ZyNfM3MHeI7SjZV3auV9jYtu22wKz8N434AsceGQ9T87hNgudmZS3BoQ8ceM4eYAZcIqdpRBeAzwudwWXaQ2X3+6AnSpnHQRJAyCM3Tz1/FXgGyAgqkmeKHBsQTR3Chfe2S89lIureLsccRFChH965ohgo6s3vry0/mxo/T8BnDce47UouLEAAAAASUVORK5CYII=',
